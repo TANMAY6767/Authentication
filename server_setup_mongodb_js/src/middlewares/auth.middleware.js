@@ -9,6 +9,7 @@ export const verifyJWT = asyncHandler(async (req, res, next) => {
     req.cookies?.accessToken ||
     req.header("Authorization")?.replace("Bearer ", "");
 
+   
   if (!token) {
     return sendResponse(
       res,
@@ -21,14 +22,14 @@ export const verifyJWT = asyncHandler(async (req, res, next) => {
 
   try {
     const decodedToken = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
-
-    const user = await User.findById(decodedToken?._id).select(
+    
+    const user = await User.findById(decodedToken?.user_id).select(
       "-password -refreshToken"
     );
     // const user = await User.findById(decodedToken?._id).select(
     //   "-pin"
     // );
-
+  
     if (!user) {
       return sendResponse(
         res,

@@ -17,7 +17,35 @@ export const googleLogin = async (payload, router) => {
 
 // ✅ Logout
 export const logoutUser = async (router) => {
-  const response = await apiClient.post(`/users/logout`, {});
+  const response = await apiClient.get(`/users/logout`, {});
+  return handleApiResponse(response, router);
+};
+
+export const localLogin = async (payload, router) => {
+  const response = await apiClient.post(`/users/login`, payload);
+  return handleApiResponse(response, router);
+};
+
+// ✅ Local register
+export const localRegister = async (payload, router) => {
+  const response = await apiClient.post(`/users/register`, payload);
+  return handleApiResponse(response, router);
+};
+
+export const verifyEmail = async (payload, router) => {
+  const response = await apiClient.post(`/users/verify-email`, payload);
+  return handleApiResponse(response, router);
+};
+
+// ✅ Resend verification OTP
+export const resendVerificationOTP = async (payload, router) => {
+  const response = await apiClient.post(`/users/resend-verification`, payload);
+  return handleApiResponse(response, router);
+};
+
+// ✅ Send verification OTP
+export const sendVerificationOTP = async (payload, router) => {
+  const response = await apiClient.post(`/users/send-verification-otp`, payload);
   return handleApiResponse(response, router);
 };
 
@@ -25,26 +53,3 @@ export const logoutUser = async (router) => {
 
 
 
-
-
-
-// export const createOrUpdateUser = async (formData, router) => {
-//   const response = await apiClient.post("/user_management/create", formData);
-//   return handleApiResponse(response, router);
-// };
-
-// export const deleteUser = async (userId, router) => {
-//   const response = await apiClient.delete(`/user_management/${userId}`);
-//   return handleApiResponse(response, router);
-// };
-
-
-// export const getUser = async (id, router) => {
-//   const response = await apiClient.get(`/user_management/${id}`);
-//   return handleApiResponse(response, router);
-// };
-
-// export const loginUser = async (payload, router) => {
-//   const response = await apiClient.post("/users/login", payload);
-//   return handleApiResponse(response, router);
-// };

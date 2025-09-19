@@ -24,7 +24,7 @@ const cookieOptions = {
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
   sameSite: process.env.NODE_ENV === "production" ? "Strict" : "Lax",
-  domain: process.env.NODE_ENV === "production" ? "yourdomain.com" : "localhost"
+  domain: process.env.NODE_ENV === "production" ? "yourdomain.com" : "localhost",
 };
 
 const googleAuth = asyncHandler(async (req, res) => {
@@ -61,7 +61,7 @@ const googleAuth = asyncHandler(async (req, res) => {
         maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
     });
   
-  // 4️⃣ Prepare response
+  
   const userData = user.toObject();
   delete userData.password;
   delete userData.refreshToken;
@@ -90,7 +90,7 @@ const getCurrentUser = asyncHandler(async (req, res) => {
   }
 });
 const logoutUser = asyncHandler(async (req, res) => {
-  console.log("hello tanmay");
+
   res
     .clearCookie("accessToken", cookieOptions)
     .clearCookie("refreshToken", cookieOptions)

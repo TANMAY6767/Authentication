@@ -21,31 +21,31 @@ const userSchema = new mongoose.Schema(
         return this.provider === "local";
       },
       minlength: 6,
-      select: false, 
+      select: false,
     },
 
     provider: {
       type: String,
-      enum: ["local", "google"], 
+      enum: ["local", "google"],
       default: "local",
     },
     providerId: {
       type: String,
-      sparse: true, 
+      sparse: true,
     },
 
     refreshToken: {
       type: String,
       select: false,
     },
-    emailVerified: {
+    isVerified: {
       type: Boolean,
       default: false,
     },
 
 
     avatar: {
-      type: String, 
+      type: String,
     },
 
 
@@ -58,7 +58,10 @@ const userSchema = new mongoose.Schema(
       type: String,
       enum: ["active", "inactive", "banned"],
       default: "active",
-    },
+    }, 
+    
+    verificationOTP: String,
+    otpExpiry: Date
   },
   { timestamps: true }
 );

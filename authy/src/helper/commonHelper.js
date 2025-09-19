@@ -86,7 +86,7 @@ export const apiClient = {
 
 // helper/responseHandler.js
 export const handleApiResponse = (response, router) => {
-  console.log(response, "reohweoihgoei");
+ 
   if (
     response?.error == "Unauthorized request: Invalid access token" ||
     response?.error == "Unauthorized request: Token missing" ||
